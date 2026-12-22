@@ -809,6 +809,26 @@
     user-select:none;
     -webkit-user-drag:none;
   }
+
+  /* ---------- UZU links: always tappable, open in a new tab ----------
+     Decorative layers (card spines, ribbons, the paper grain) must never
+     sit over a UZU link and swallow the tap, and every UZU link gets a
+     finger-sized hit area. The anchors themselves stay plain
+     target="_blank" links so in-app browsers can hand them off. */
+  a[href*="uzu-app.com"]{
+    position:relative;z-index:6;
+    pointer-events:auto;cursor:pointer;
+    -webkit-tap-highlight-color:rgba(181,139,80,.35);
+  }
+  .sec-lead a[href*="uzu-app.com"],
+  .faq .faq-a a[href*="uzu-app.com"]{padding:12px 4px}
+  .editions a[href*="uzu-app.com"],
+  .mofu-links a[href*="uzu-app.com"],
+  .mofu-special a[href*="uzu-app.com"],
+  .result-second a[href*="uzu-app.com"]{min-height:44px}
+  footer a[href*="uzu-app.com"]{
+    display:inline-flex;align-items:center;min-height:44px;
+  }
 </style>
 </head>
 <body>
@@ -1216,7 +1236,7 @@
           <p class="body-text">やさしい絵本のような絵と、生活感のある具体性が好きです。焼きたてのパンの匂いとか、祭りの前のざわざわとか、そういう手触りのある場面からお話を作っています。</p>
           <p class="body-text">台詞は、気持ちの名前を並べるより「誰が何をするか」で書くようにしています。遊んだあとに何を持ち帰るかは、遊ぶ人それぞれでいいと思っています。</p>
           <div class="about-links">
-            <a class="btn-main" href="https://uzu-app.com/ja/search-scenarios/author/8063" target="_blank" rel="noopener">UZU作家ページへ →</a>
+            <a class="btn-main" href="https://uzu-app.com/ja/search-scenarios/author/8063?openExternalBrowser=1" target="_blank" rel="noopener">UZU作家ページへ →</a>
             <a class="btn-sub" href="https://x.com/ata_chan_u" target="_blank" rel="noopener"><span aria-hidden="true">𝕏</span> あたちゃん（@ata_chan_u）</a>
           </div>
         </div>
@@ -1248,7 +1268,7 @@
       </details>
       <details>
         <summary>作品はどこで遊べますか？</summary>
-        <p class="faq-a">作品はUZUで公開中です。このページの「物語の本棚」から各作品へ行けます。全部の一覧は <a href="https://uzu-app.com/ja/search-scenarios/author/8063" target="_blank" rel="noopener">UZU作家ページ</a> へどうぞ。</p>
+        <p class="faq-a">作品はUZUで公開中です。このページの「物語の本棚」から各作品へ行けます。全部の一覧は <a href="https://uzu-app.com/ja/search-scenarios/author/8063?openExternalBrowser=1" target="_blank" rel="noopener">UZU作家ページ</a> へどうぞ。</p>
       </details>
       <details>
         <summary>無料で遊べる作品はありますか？</summary>
@@ -1260,7 +1280,7 @@
   <footer>
     <div class="foot-board shelf-board" aria-hidden="true"></div>
     <p class="foot-name">あめんぼあかいな</p>
-    <p><a href="https://x.com/ata_chan_u" target="_blank" rel="noopener">X：あたちゃん（@ata_chan_u）</a>　／　<a href="https://uzu-app.com/ja/search-scenarios/author/8063" target="_blank" rel="noopener">UZU作家ページ</a></p>
+    <p><a href="https://x.com/ata_chan_u" target="_blank" rel="noopener">X：あたちゃん（@ata_chan_u）</a>　／　<a href="https://uzu-app.com/ja/search-scenarios/author/8063?openExternalBrowser=1" target="_blank" rel="noopener">UZU作家ページ</a></p>
     <p>このページは試作です。</p>
   </footer>
 
