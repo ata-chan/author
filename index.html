@@ -144,9 +144,18 @@
   }
   body.drawer-lock{overflow:hidden}
   @media (max-width:680px){
-    .topnav{padding-left:13px;padding-right:10px}
-    .topnav-title{font-size:14px}
-    .topnav-burger{display:grid}
+    /* compact smartphone header: 54px -> 48px, burger/title taps stay 44px */
+    html{scroll-padding-top:56px}
+    section,.hero{scroll-margin-top:56px}
+    .topnav{
+      height:48px;padding:2px 8px 2px 12px;
+      box-shadow:0 3px 10px rgba(90,64,38,.08);
+    }
+    .topnav-title{
+      display:inline-flex;align-items:center;min-height:44px;
+      font-size:14px;padding:0 8px 0 0;
+    }
+    .topnav-burger{display:grid;width:44px;height:44px}
     .topnav-arrow{display:none !important}
     .drawer-backdrop{
       display:none;position:fixed;inset:0;z-index:41;
@@ -237,6 +246,11 @@
   .hero-logo{
     display:block;width:min(330px,84vw);height:auto;margin:0 0 18px;
     filter:drop-shadow(0 3px 6px rgba(90,64,38,.14));
+  }
+  @media (max-width:680px){
+    /* less empty space under the compact smartphone header (PC unchanged) */
+    .hero{padding-top:24px}
+    .hero-logo{margin-bottom:12px}
   }
   .hero .kicker{margin:0 0 10px;color:var(--accent-deep);font-size:14px;letter-spacing:.22em;font-weight:700}
   .hero .kicker::before{content:"✦ ";letter-spacing:0}
