@@ -1047,18 +1047,24 @@
     position:absolute;display:block;white-space:nowrap;
     font-family:"Kiwi Maru",serif;font-weight:500;line-height:1.25;
   }
+  /* every background word stays fully inside the viewport: the name is
+     centred vertically and sized from the viewport height (8 glyphs
+     plus letter-spacing), so neither end is clipped, even after the
+     parallax shift (capped at 36px in JS) lifts it */
   .word-name{
-    right:3.4vw;top:15vh;writing-mode:vertical-rl;
-    font-size:clamp(42px,6.4vw,88px);letter-spacing:.14em;
+    right:max(22px,3.2vw);top:50%;transform:translateY(-50%);
+    writing-mode:vertical-rl;
+    font-size:clamp(32px,min(6.2vw,calc((100vh - 200px)/9)),84px);
+    letter-spacing:.12em;
     color:rgba(54,89,79,.10);
   }
   .word-story{
-    left:-.12em;bottom:4vh;transform:rotate(-4deg);
-    font-size:clamp(96px,17vw,232px);letter-spacing:.06em;
+    left:max(20px,2.4vw);bottom:max(30px,4.5vh);transform:rotate(-4deg);
+    font-size:clamp(92px,min(16vw,26vh),220px);letter-spacing:.06em;
     color:rgba(166,91,97,.085);
   }
   .word-mofu{
-    left:3vw;top:11vh;transform:rotate(-3deg);
+    left:max(22px,3vw);top:max(104px,12vh);transform:rotate(-3deg);
     font-size:clamp(30px,4.4vw,58px);letter-spacing:.18em;
     color:rgba(150,111,56,.10);
   }
@@ -1107,8 +1113,12 @@
         radial-gradient(ellipse 78% 46% at 50% 36%, rgba(255,253,247,.70), rgba(255,253,247,0) 74%),
         linear-gradient(rgba(250,246,238,.85), rgba(243,234,216,.90));
     }
-    .word-name{right:2.6vw;top:13vh;font-size:36px;color:rgba(54,89,79,.08)}
-    .word-story{font-size:104px;bottom:3vh}
+    .word-name{
+      right:16px;
+      font-size:clamp(28px,min(9vw,calc((100vh - 170px)/9)),38px);
+      color:rgba(54,89,79,.08);
+    }
+    .word-story{left:14px;bottom:26px;font-size:clamp(68px,25vw,104px)}
     .word-mofu{display:none}
     .stage-ribbon{top:48px;left:6px;width:17px;height:94px;opacity:.34}
     .stage-candy{top:15vh;right:4px;width:54px;opacity:.36}
@@ -2344,8 +2354,10 @@
       var updateParallax = function () {
         parallaxTicking = false;
         var y = window.scrollY || 0;
+        /* capped at 36px so the background words, sized to fit the
+           viewport, never slide off an edge or under the top nav */
         document.documentElement.style.setProperty(
-          '--word-shift', (-Math.min(y * 0.055, 110)) + 'px');
+          '--word-shift', (-Math.min(y * 0.04, 36)) + 'px');
         document.documentElement.style.setProperty(
           '--stage-shift', (Math.min(y * 0.03, 60)) + 'px');
       };
